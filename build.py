@@ -493,7 +493,7 @@ def area_served(locality, pincode):
 def load_rows():
     rows = []
     seen = set()
-    with open(CSV_FILE, mode="r", encoding="utf-8") as f:
+    with open(CSV_FILE, mode="r", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for raw in reader:
             r = {k: (v or "").strip() for k, v in raw.items() if k is not None}
